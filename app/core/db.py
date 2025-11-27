@@ -1,5 +1,7 @@
 from sqlmodel import SQLModel, create_engine, Session, text
 from app.core.config import settings
+from app.models.event import Event
+from app.models.user import User
 
 # Criar engine
 if settings.DATABASE_URL.startswith("sqlite"):
@@ -9,6 +11,9 @@ else:
 
 def init_db():
     """Inicializa o banco de dados"""
+    # Criar todas as tabelas
+    SQLModel.metadata.create_all(engine)
+    
     if settings.DATABASE_URL.startswith("sqlite"):
         # Habilitar WAL para SQLite
         with engine.connect() as conn:
