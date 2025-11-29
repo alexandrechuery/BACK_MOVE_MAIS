@@ -9,6 +9,6 @@ class Settings:
     # CORS - permite origens do frontend
     FRONTEND_URL: str = os.getenv("FRONTEND_URL", "http://localhost:5173")
     # Para produção, pode usar "*" ou listar domínios específicos
-    CORS_ORIGINS: list = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173,http://127.0.0.1:3000,https://front-move-mais.vercel.app").split(",")
+    CORS_ORIGINS: list = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173,http://127.0.0.1:3000,https://move-mais.vercel.app").split(",")
 
 settings = Settings()
